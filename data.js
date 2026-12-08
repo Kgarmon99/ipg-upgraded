@@ -125,7 +125,7 @@ const FOLLOW_UP_LINES = [
   "What's the bottleneck?",
 ];
 
-const TIPS = [
+const PG_TIPS = [
   'Try to have quick and concise answers.',
   'Answer in 2 to 3 sentences when possible.',
   'Answer like you would in a conversation—this is not a presentation.',
@@ -137,3 +137,77 @@ const TIPS = [
   'Lead with the answer, then briefly support it.',
   'If you don\'t know, say so—then offer what you do know.',
 ];
+
+const GT_TIPS = [
+  'Lead with the answer, then cite one proof point.',
+  'Be specific. Numbers beat adjectives.',
+  'Answer in 2 to 3 sentences — then stop.',
+  'Match partner tempo: Garry-fast, not TED-talk.',
+  'If you don\'t know, say so — then say what you will learn next.',
+  'Treat every claim like GBrain memory: source it or drop it.',
+  'Don\'t narrate your thinking. Deliver the conclusion.',
+  'Name the user, the pain, and the wedge in one breath.',
+  'Avoid "um" and "uh" — silence is sharper than filler.',
+  'Receipts > vibes. What did a user actually do?',
+  'Say the non-obvious insight first. Context second.',
+  'Keep a mental scratchpad like GBrain: decisions, reasons, next action.',
+];
+
+const GT_FOLLOW_UPS = [
+  'Where\'s the proof?',
+  'What\'s the metric?',
+  'Too vague — name the user.',
+  'What would GBrain store from that answer?',
+  'One sentence. Go.',
+  'Why you, why now?',
+  'Cite it or cut it.',
+  'Who paid? Or who almost did?',
+];
+
+/** Two separate coaches — switch anytime */
+const COACHES = {
+  ipg: {
+    id: 'ipg',
+    brand: 'iPG',
+    coachName: 'Paul Graham',
+    poweredBy: null,
+    poweredByUrl: null,
+    title: 'iPG — Founder Interview Practice',
+    headline: 'Walk in dangerous.',
+    lede: 'Timed YC-style reps that train concise answers — with a readiness scorecard so you know what’s soft.',
+    quote: '“Try to have quick, concise answers.”',
+    meta: 'Classic partner-pressure practice in the Paul Graham tradition.',
+    avatar: 'pg-avatar.jpg',
+    failImage: 'pg.jpg',
+    failAlt: 'Paul Graham says you failed — try to have quick, concise answers.',
+    failSub: 'Quick. Concise. Then stop talking.',
+    endKicker: 'Session complete · iPG',
+    endMsg: 'Reps under pressure compound. Drill the weak category while it’s fresh.',
+    followUpKicker: 'Follow-up',
+    tips: PG_TIPS,
+    followUps: FOLLOW_UP_LINES,
+    footerHtml: '<a href="https://github.com/Kgarmon99/ipg-upgraded" target="_blank" rel="noopener">iPG</a> · founder interview practice',
+  },
+  igt: {
+    id: 'igt',
+    brand: 'iGT',
+    coachName: 'Garry Tan',
+    poweredBy: 'GBrain',
+    poweredByUrl: 'https://gbrain.io',
+    title: 'iGT — Powered by GBrain',
+    headline: 'Get interrupted for receipts.',
+    lede: 'Live partner conversation with an LLM — Garry energy, GBrain memory, scores on clarity / specificity / proof.',
+    quote: '“Lead with the answer. Cite what you know. Don’t narrate the thinking.”',
+    meta: 'Powered by <a href="https://gbrain.io" target="_blank" rel="noopener">GBrain</a> ideas — live partner chat, receipts, filed memory notes.',
+    avatar: 'garry-avatar.jpg',
+    failImage: 'garry.jpg',
+    failAlt: 'Garry Tan says you failed — be specific, cite the proof, keep it short.',
+    failSub: 'Receipts, not vibes. GBrain would want the source.',
+    endKicker: 'Session complete · iGT',
+    endMsg: 'File the lessons. Fix the soft scores. Run Live again.',
+    followUpKicker: 'GBrain nudge',
+    tips: GT_TIPS,
+    followUps: GT_FOLLOW_UPS,
+    footerHtml: '<a href="https://github.com/Kgarmon99/ipg-upgraded" target="_blank" rel="noopener">iGT</a> · powered by <a href="https://gbrain.io" target="_blank" rel="noopener">GBrain</a>',
+  },
+};

@@ -1,56 +1,250 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iPG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="iPG and iGT — founder interview practice. Timed drills, live LLM partner, readiness scorecard." />
+  <title>iPG — Interview Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body id="bodyEl">
+<body id="bodyEl" data-coach="ipg">
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere-glow atmosphere-glow-a"></div>
+    <div class="atmosphere-glow atmosphere-glow-b"></div>
+    <div class="atmosphere-grid"></div>
+  </div>
+
   <div class="app">
     <header class="header focus-mode-hide" id="mainHeader">
-      <span class="logo">iPG</span>
-      <nav class="header-actions">
+      <span class="logo" id="headerLogo" aria-label="iPG">iPG</span>
+      <nav class="header-actions" aria-label="App controls">
         <button type="button" class="btn-icon hidden" id="btnHome" aria-label="Home">Home</button>
-        <button type="button" class="btn-icon focus-mode-hide" id="btnFocus" aria-label="Focus">Focus</button>
+        <button type="button" class="account-chip" id="btnAccount" title="Account">
+          <span class="credit-pill"><span id="creditBalance">—</span> credits</span>
+          <span class="account-label" id="accountLabel">Sign in</span>
+        </button>
+        <button type="button" class="btn-icon focus-mode-hide" id="btnDictionary" aria-label="Founders dictionary">Dictionary</button>
+        <button type="button" class="btn-icon focus-mode-hide hidden" id="btnFocus" aria-label="Focus mode">Focus</button>
+        <button type="button" class="btn-icon" id="btnTheme" aria-label="Toggle theme">Theme</button>
         <button type="button" class="btn-icon" id="btnSettings" aria-label="Settings">Settings</button>
-        <button type="button" class="btn-icon" id="btnTheme" aria-label="Theme">Theme</button>
       </nav>
     </header>
 
-    <section class="screen screen-setup" id="screenSetup">
-      <div class="card setup">
-        <h1 class="setup-title">Practice</h1>
-        <div class="row">
-          <label for="timerDuration">Time</label>
-          <select id="timerDuration">
-            <option value="10">10 sec</option>
-            <option value="15">15 sec</option>
-            <option value="20">20 sec</option>
-            <option value="30">30 sec</option>
-            <option value="0">No timer</option>
-          </select>
-        </div>
-        <div class="row">
-          <span class="row-label">Topics</span>
-          <div class="category-toggles" id="categoryToggles"></div>
-        </div>
-        <p class="field-error hidden" id="categoryError">Pick at least one.</p>
-        <div class="row">
-          <label for="questionCount">Questions</label>
-          <select id="questionCount">
-            <option value="10">10</option>
-            <option value="20">20</option>
-            <option value="30">30</option>
-            <option value="50">50</option>
-            <option value="0">All</option>
-          </select>
-        </div>
-        <label class="row row-check">
-          <input type="checkbox" id="strictMode" />
-          <span>Strict — no reset</span>
+    <div class="first-run-gate hidden" id="firstRunGate">
+      <div class="first-run-card">
+        <p class="first-run-kicker">60-second setup</p>
+        <h2 class="first-run-title">What do you build?</h2>
+        <p class="first-run-lede">One sentence. Then you get three hard questions — no settings, no menus.</p>
+        <label class="settings-field">
+          <span>Company</span>
+          <input type="text" id="firstRunCompany" placeholder="Acme" autocomplete="organization" />
         </label>
-        <button type="button" class="btn btn-primary btn-block" id="btnStart">Go</button>
+        <label class="settings-field">
+          <span>One-liner</span>
+          <input type="text" id="firstRunOneLiner" maxlength="140" placeholder="We help X do Y so they can Z" />
+        </label>
+        <button type="button" class="btn btn-primary btn-block" id="btnFirstRunGo">Start 3-question hot seat →</button>
+        <button type="button" class="btn-text" id="btnFirstRunSkip">Skip for now</button>
+      </div>
+    </div>
+
+    <section class="screen screen-setup" id="screenSetup">
+      <div class="setup-stage">
+        <div class="coach-switch coach-switch-compact" role="tablist" aria-label="Choose coach">
+          <button type="button" class="coach-switch-btn is-active" role="tab" aria-selected="true" data-coach="ipg" id="switchIpg">
+            <span class="coach-switch-brand">iPG</span>
+            <span class="coach-switch-sub">Paul Graham</span>
+          </button>
+          <button type="button" class="coach-switch-btn" role="tab" aria-selected="false" data-coach="igt" id="switchIgt">
+            <span class="coach-switch-brand">iGT</span>
+            <span class="coach-switch-sub">GBrain</span>
+          </button>
+        </div>
+
+        <div class="hero-block">
+          <p class="brand-mark" id="brandMark">iPG</p>
+          <h1 class="setup-title" id="setupTitle">Walk in dangerous.</h1>
+          <p class="setup-lede" id="setupLede">Ten sharp minutes. Concise answers. Know what’s soft before the real partners ask.</p>
+
+          <button type="button" class="btn btn-primary btn-hero" id="btnPrimaryStart">
+            <span id="btnPrimaryLabel">Start 10-min drill</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="secondary-links" role="group" aria-label="More ways to train">
+            <button type="button" class="text-link hidden" id="btnPathLive">Live partner</button>
+            <button type="button" class="text-link" id="btnPathWeak">Fix weak spots</button>
+            <button type="button" class="text-link" id="btnPathDictionary">Dictionary</button>
+            <button type="button" class="text-link" id="btnQuickPractice">Question of the day</button>
+          </div>
+        </div>
+
+        <ol class="onboard" id="onboardChecklist">
+          <li class="onboard-item" data-step="brief">
+            <button type="button" class="onboard-btn" id="onboardBrief">
+              <span class="onboard-check" aria-hidden="true"></span>
+              <span>Add your one-liner</span>
+            </button>
+          </li>
+          <li class="onboard-item" data-step="drill">
+            <button type="button" class="onboard-btn" id="onboardDrill">
+              <span class="onboard-check" aria-hidden="true"></span>
+              <span>Finish a 10-question drill</span>
+            </button>
+          </li>
+          <li class="onboard-item" data-step="live">
+            <button type="button" class="onboard-btn" id="onboardLive">
+              <span class="onboard-check" aria-hidden="true"></span>
+              <span>Try one iGT Live session</span>
+            </button>
+          </li>
+        </ol>
+
+        <details class="prepare-panel" id="preparePanel">
+          <summary>Prepare & progress</summary>
+          <div class="prepare-body">
+            <aside class="founder-brief" id="founderBrief">
+              <div class="brief-head">
+                <div>
+                  <p class="brief-kicker">Founder brief</p>
+                  <p class="brief-title">Make every session about your company</p>
+                </div>
+                <button type="button" class="btn-text" id="btnToggleBrief">Edit</button>
+              </div>
+              <p class="brief-summary" id="briefSummary">Add a one-liner so Live and tips get personal.</p>
+              <div class="brief-form hidden" id="briefForm">
+                <label class="settings-field">
+                  <span>Company</span>
+                  <input type="text" id="founderCompany" placeholder="Acme" />
+                </label>
+                <label class="settings-field">
+                  <span>One-liner</span>
+                  <input type="text" id="founderOneLiner" maxlength="140" placeholder="We help X do Y so they can Z" />
+                </label>
+                <label class="settings-field">
+                  <span>Stage</span>
+                  <select id="founderStage"></select>
+                </label>
+                <label class="settings-field">
+                  <span>Traction note</span>
+                  <input type="text" id="founderTraction" placeholder="$12k MRR / 40 waitlist / pilot with…" />
+                </label>
+                <button type="button" class="btn btn-primary btn-block" id="btnSaveBrief">Save brief</button>
+              </div>
+            </aside>
+
+            <div class="readiness" id="readinessCard">
+              <div class="readiness-top">
+                <div>
+                  <p class="readiness-kicker">Interview readiness</p>
+                  <p class="readiness-score"><span id="readinessScore">0</span><span class="readiness-unit">/100</span></p>
+                </div>
+                <p class="readiness-next" id="readinessNext">File your brief, then run a short drill.</p>
+              </div>
+              <div class="readiness-bars" id="readinessBars"></div>
+              <div class="memory-vault hidden" id="memoryVault">
+                <p class="live-memory-label">Recent GBrain memory</p>
+                <ul class="live-memory-list" id="homeMemoryList"></ul>
+              </div>
+            </div>
+
+            <section class="daily-duo" aria-label="Today’s practice">
+              <div class="qotd daily-card" id="qotdCard">
+                <div class="qotd-label">
+                  <span>Question of the day</span>
+                </div>
+                <p class="qotd-question" id="qotdQuestion"></p>
+                <p class="qotd-framework" id="qotdFramework"></p>
+              </div>
+              <div class="wotd daily-card" id="wotdCard">
+                <div class="qotd-label">
+                  <span>Word of the day</span>
+                  <button type="button" class="btn-text" id="btnOpenWotd">Open</button>
+                </div>
+                <p class="wotd-term" id="wotdTerm"></p>
+                <p class="wotd-expand" id="wotdExpand"></p>
+                <p class="wotd-def" id="wotdDef"></p>
+                <p class="wotd-cat" id="wotdCat"></p>
+              </div>
+            </section>
+
+            <details class="setup-details" id="setupDetails">
+              <summary>Session setup</summary>
+              <div class="setup-panel" role="group" aria-label="Session setup">
+                <div class="setup-field">
+                  <label for="timerDuration">Time per answer</label>
+                  <div class="segmented" id="timerSegmented" data-for="timerDuration">
+                    <button type="button" class="seg" data-value="10">10s</button>
+                    <button type="button" class="seg" data-value="15">15s</button>
+                    <button type="button" class="seg is-active" data-value="20">20s</button>
+                    <button type="button" class="seg" data-value="30">30s</button>
+                    <button type="button" class="seg" data-value="0">Off</button>
+                  </div>
+                  <select id="timerDuration" class="sr-only" tabindex="-1" aria-hidden="true">
+                    <option value="10">10 sec</option>
+                    <option value="15">15 sec</option>
+                    <option value="20" selected>20 sec</option>
+                    <option value="30">30 sec</option>
+                    <option value="0">No timer</option>
+                  </select>
+                </div>
+
+                <div class="setup-field">
+                  <span class="field-label" id="topicsLabel">Topics</span>
+                  <div class="category-toggles" id="categoryToggles" role="group" aria-labelledby="topicsLabel"></div>
+                  <p class="field-error hidden" id="categoryError">Pick at least one topic.</p>
+                </div>
+
+                <div class="setup-field setup-field-inline">
+                  <div class="setup-field-half">
+                    <label for="questionCount">Length</label>
+                    <div class="segmented" id="countSegmented" data-for="questionCount">
+                      <button type="button" class="seg is-active" data-value="10">10</button>
+                      <button type="button" class="seg" data-value="20">20</button>
+                      <button type="button" class="seg" data-value="30">30</button>
+                      <button type="button" class="seg" data-value="50">50</button>
+                      <button type="button" class="seg" data-value="0">All</button>
+                    </div>
+                    <select id="questionCount" class="sr-only" tabindex="-1" aria-hidden="true">
+                      <option value="10" selected>10</option>
+                      <option value="20">20</option>
+                      <option value="30">30</option>
+                      <option value="50">50</option>
+                      <option value="0">All</option>
+                    </select>
+                  </div>
+                  <label class="strict-toggle" for="strictMode">
+                    <input type="checkbox" id="strictMode" />
+                    <span class="strict-ui">
+                      <span class="strict-title">Strict mode</span>
+                      <span class="strict-desc">No timer resets</span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="igt-live-panel hidden" id="igtLivePanel">
+                  <div class="live-panel-head">
+                    <p class="live-panel-title">iGT Live · powered by GBrain</p>
+                    <p class="live-panel-copy">Voice + LLM partner. It pushes for receipts.</p>
+                  </div>
+                  <p class="live-panel-note" id="liveReadyNote">Add an API key in Settings to unlock Live.</p>
+                  <button type="button" class="btn btn-primary btn-block" id="btnStartLive">
+                    <span>Start live voice</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <button type="button" class="btn btn-ghost btn-block" id="btnStart">
+                  <span id="btnStartLabel">Start with these settings</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-block hidden" id="btnStartClassic">Classic timed session</button>
+              </div>
+            </details>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -70,77 +264,250 @@
       </div>
 
       <div class="follow-up-card hidden" id="followUpCard">
+        <p class="follow-up-kicker" id="followUpKicker">Follow-up</p>
         <p class="follow-up-text" id="followUpText"></p>
-        <button type="button" class="btn btn-primary" id="btnFollowUpContinue">Next</button>
+        <button type="button" class="btn btn-primary" id="btnFollowUpContinue">Continue</button>
       </div>
 
-      <div class="hero">
+      <div class="interview-main">
         <p class="category-badge" id="categoryBadge" aria-hidden="true"></p>
         <h2 class="question" id="questionText" tabindex="-1" aria-live="polite"></h2>
-      </div>
+        <p class="answer-framework reveal-after" id="answerFramework"></p>
 
-      <div class="hint-wrap focus-mode-hide hidden" id="hintWrap">
-        <button type="button" class="hint-btn" id="hintToggle" aria-expanded="false">Hint</button>
-        <div class="hint-body hidden" id="hintContent"></div>
+        <div class="hint-wrap reveal-after hidden" id="hintWrap">
+          <button type="button" class="hint-btn" id="hintToggle" aria-expanded="false">Need a hint?</button>
+          <div class="hint-body hidden" id="hintContent"></div>
+        </div>
       </div>
 
       <div class="timer-zone">
         <div class="timer-wrap" id="timerWrap">
-          <span class="timer" id="timer" aria-live="polite"></span>
-          <button type="button" class="btn-text" id="btnResetTimer">Reset</button>
+          <div class="timer-ring" id="timerRing" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="96" height="96">
+              <circle class="timer-ring-track" cx="48" cy="48" r="42" />
+              <circle class="timer-ring-fill" id="timerRingFill" cx="48" cy="48" r="42" />
+            </svg>
+            <span class="timer" id="timer" aria-live="polite">15</span>
+          </div>
+          <button type="button" class="btn-text focus-mode-hide" id="btnResetTimer">Reset timer</button>
         </div>
         <div class="time-up hidden" id="pgWrap" aria-live="polite">
-          <img src="pg.jpg" alt="" class="time-up-img" />
-          <p class="time-up-msg">Time's up.</p>
-          <p class="time-up-next">Space to retry · Enter for next</p>
+          <img src="pg.jpg" alt="Paul Graham says you failed — try to have quick, concise answers." class="time-up-img" id="failImage" />
+          <p class="time-up-msg">Time’s up.</p>
+          <p class="time-up-sub" id="failSub">Quick. Concise. Then stop talking.</p>
+          <p class="time-up-next"><kbd>Space</kbd> retry · <kbd>Enter</kbd> next</p>
         </div>
       </div>
 
       <div class="actions focus-mode-hide" id="actionButtons">
         <div class="shortcut-tip hidden" id="shortcutTip">
-          <span>Space = reset · Enter = next</span>
+          <span><kbd>Space</kbd> resets · <kbd>Enter</kbd> advances</span>
           <button type="button" class="btn-dismiss" id="shortcutTipDismiss" aria-label="Dismiss">×</button>
         </div>
-        <div class="tip-line" id="tipBox"><p class="tip-text" id="tipText"></p></div>
-        <div class="action-row">
-          <button type="button" class="btn btn-ghost" id="btnRestartTimer">Reset</button>
-          <button type="button" class="btn btn-primary" id="btnNextQuestion">Next</button>
-        </div>
       </div>
+      <div class="tip-line reveal-after" id="tipBox"><p class="tip-text" id="tipText"></p></div>
 
       <div class="keyhint focus-mode-hide" id="controlsWrap">
         <span><kbd>Space</kbd> Reset</span>
         <span><kbd>Enter</kbd> Next</span>
-        <span><kbd>Esc</kbd> Home</span>
+        <span><kbd>Esc</kbd> Exit focus / Home</span>
       </div>
       <div class="meta focus-mode-hide" id="sessionMetaWrap"><span id="questionProgress">0/0</span></div>
-      <button type="button" class="btn-focus-exit focus-mode-only hidden" id="btnFocusExit">Exit focus</button>
+
+      <div class="thumb-bar" id="interviewThumbBar">
+        <button type="button" class="btn btn-ghost" id="btnRestartTimer">Reset</button>
+        <button type="button" class="btn btn-primary" id="btnNextQuestion">Next</button>
+        <button type="button" class="btn-text btn-focus-exit focus-mode-only hidden" id="btnFocusExit">Show tips</button>
+      </div>
+    </section>
+
+    <section class="screen screen-live hidden" id="screenLive">
+      <div class="live-stage">
+        <div class="live-top focus-mode-hide">
+          <p class="live-badge">iGT Live · GBrain</p>
+          <p class="live-progress" id="liveProgress">1 / 10</p>
+        </div>
+
+        <div class="live-status-block">
+          <div class="live-pulse" id="livePulse" aria-hidden="true"></div>
+          <div class="live-status-pill" id="liveStatusPill">Ready</div>
+        </div>
+
+        <div class="live-scoreboard live-scoreboard-slim hidden" id="liveScoreboard">
+          <div class="mini-score"><span id="scoreClarity">—</span><label>Clarity</label></div>
+          <div class="mini-score"><span id="scoreSpecificity">—</span><label>Specificity</label></div>
+          <div class="mini-score"><span id="scoreProof">—</span><label>Proof</label></div>
+        </div>
+
+        <p class="live-last-line" id="liveLastLine">Tap talk when you’re ready.</p>
+        <div class="live-transcript focus-mode-hide" id="liveTranscript" aria-live="polite"></div>
+
+        <div class="live-compose thumb-bar live-thumb">
+          <textarea id="liveTextInput" rows="2" placeholder="Or type your answer…"></textarea>
+          <div class="live-actions">
+            <button type="button" class="btn btn-ghost" id="btnLiveSend">Send</button>
+            <button type="button" class="btn btn-primary live-mic" id="btnLiveMic">Talk</button>
+          </div>
+          <div class="live-secondary">
+            <button type="button" class="btn-text" id="btnLiveNext">Next question</button>
+            <button type="button" class="btn-text" id="btnLiveEnd">End</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-dictionary hidden" id="screenDictionary">
+      <div class="dict-stage">
+        <div class="dict-hero">
+          <p class="dict-kicker">Founders dictionary</p>
+          <h1 class="dict-title">Speak the room’s language.</h1>
+          <p class="dict-lede">Acronyms and phrases founders and VCs actually use — so you don’t bluff past a blank stare.</p>
+          <label class="dict-search">
+            <span class="sr-only">Search dictionary</span>
+            <input type="search" id="dictSearch" placeholder="Search SAFE, NRR, runway…" autocomplete="off" />
+          </label>
+          <div class="dict-filters" id="dictFilters" role="tablist" aria-label="Dictionary categories"></div>
+          <p class="dict-count" id="dictCount"></p>
+        </div>
+        <div class="dict-list" id="dictList"></div>
+      </div>
     </section>
 
     <section class="screen screen-end hidden" id="screenEnd">
-      <div class="card end">
-        <p class="end-icon" aria-hidden="true">✓</p>
-        <h1 class="end-title">Done.</h1>
-        <p class="end-msg">You're ready.</p>
-        <div class="stats" id="sessionStats"></div>
-        <button type="button" class="btn btn-primary btn-block" id="btnAgain">Again</button>
+      <div class="end-stage">
+        <p class="end-kicker" id="endKicker">Session complete · iPG</p>
+        <h1 class="end-title">You’re sharper.</h1>
+        <p class="end-msg" id="endMsg">Reps under pressure compound.</p>
+
+        <div class="end-summary" id="endSummaryCard">
+          <div class="stats" id="sessionStats"></div>
+          <div class="end-scorecard hidden" id="endScorecard">
+            <p class="live-memory-label">Answer rubric averages</p>
+            <div class="live-scoreboard end-board">
+              <div class="mini-score"><span id="endClarity">—</span><label>Clarity</label></div>
+              <div class="mini-score"><span id="endSpecificity">—</span><label>Specificity</label></div>
+              <div class="mini-score"><span id="endProof">—</span><label>Proof</label></div>
+            </div>
+          </div>
+          <div class="live-memory end-memory hidden" id="endMemoryWrap">
+            <p class="live-memory-label">Filed in GBrain memory</p>
+            <ul class="live-memory-list" id="endMemoryList"></ul>
+          </div>
+          <p class="end-next" id="endNextAction"></p>
+        </div>
+
+        <div class="end-actions">
+          <button type="button" class="btn btn-primary btn-block" id="btnEndPrimary">Do this next</button>
+          <button type="button" class="btn btn-ghost btn-block" id="btnCopySummary">Copy session summary</button>
+          <button type="button" class="btn-text" id="btnAgain">Back home</button>
+        </div>
+        <button type="button" class="hidden" id="btnDrillWeakEnd" aria-hidden="true"></button>
       </div>
     </section>
+
+    <div class="term-popover hidden" id="termPopover" role="dialog" aria-label="Definition">
+      <p class="term-popover-term" id="termPopoverTerm"></p>
+      <p class="term-popover-expand" id="termPopoverExpand"></p>
+      <p class="term-popover-def" id="termPopoverDef"></p>
+      <button type="button" class="btn-text" id="termPopoverClose">Close</button>
+    </div>
 
     <dialog class="modal" id="modalSettings" aria-labelledby="modalSettingsTitle">
       <div class="modal-inner">
         <h2 id="modalSettingsTitle">Settings</h2>
-        <p>Your choices are saved.</p>
-        <button type="button" class="btn btn-primary" id="btnCloseSettings">Close</button>
+        <p>Choices stay on this device. API keys never leave your browser except to your chosen LLM provider.</p>
+        <ul class="settings-list">
+          <li><kbd>Enter</kbd> Next question</li>
+          <li><kbd>Space</kbd> Reset timer</li>
+          <li><kbd>Esc</kbd> Exit focus / home</li>
+        </ul>
+
+        <div class="settings-llm" id="settingsLlm">
+          <h3>Advanced · personal API key</h3>
+          <p class="settings-hint">Normal Live uses your account credits (server-billed). Optional BYOK below bypasses credits for power users.</p>
+          <label class="settings-field">
+            <span>API key</span>
+            <input type="password" id="llmApiKey" autocomplete="off" placeholder="sk-…" />
+          </label>
+          <label class="settings-field">
+            <span>Base URL</span>
+            <input type="url" id="llmBaseUrl" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label class="settings-field">
+            <span>Model</span>
+            <input type="text" id="llmModel" placeholder="gpt-4o-mini" />
+          </label>
+          <label class="row-check settings-voice">
+            <input type="checkbox" id="llmVoiceOn" checked />
+            <span>Speak iGT replies aloud</span>
+          </label>
+          <button type="button" class="btn btn-ghost btn-block" id="btnSaveLlm">Save LLM settings</button>
+          <p class="settings-saved hidden" id="llmSavedMsg">Saved.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnCloseSettings">Got it</button>
       </div>
     </dialog>
+
+    <dialog class="modal" id="modalAuth" aria-labelledby="modalAuthTitle">
+      <div class="modal-inner">
+        <h2 id="modalAuthTitle">Create your account</h2>
+        <p>Timed drills are free. Live partner interviews use credits — new accounts get 5 free.</p>
+        <div class="settings-field" id="authNameWrap">
+          <label><span>Name</span>
+            <input type="text" id="authName" autocomplete="name" placeholder="Founder name" />
+          </label>
+        </div>
+        <label class="settings-field">
+          <span>Email</span>
+          <input type="email" id="authEmail" autocomplete="email" placeholder="you@company.com" />
+        </label>
+        <label class="settings-field">
+          <span>Password</span>
+          <input type="password" id="authPassword" autocomplete="new-password" placeholder="At least 8 characters" />
+        </label>
+        <p class="auth-error" id="authError" role="alert"></p>
+        <button type="button" class="btn btn-primary btn-block" id="btnAuthSubmit">Start free — 5 Live credits</button>
+        <button type="button" class="btn-text" id="btnAuthSwitch">Already have an account? Sign in</button>
+        <button type="button" class="btn-text" id="btnAuthClose">Cancel</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="modalPaywall" aria-labelledby="modalPaywallTitle">
+      <div class="modal-inner">
+        <h2 id="modalPaywallTitle">Live credits</h2>
+        <p id="paywallNote">Live interviews use credits. Timed drills stay free.</p>
+        <p class="paywall-balance">Balance: <strong id="paywallCredits">0</strong> credits</p>
+        <div class="pack-list" id="packList"></div>
+        <button type="button" class="btn-text" id="btnPaywallClose">Not now</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="modalAccount" aria-labelledby="modalAccountTitle">
+      <div class="modal-inner">
+        <h2 id="modalAccountTitle">Your account</h2>
+        <p>Manage Live credits and billing.</p>
+        <button type="button" class="btn btn-primary btn-block" id="btnBuyCredits">Buy Live credits</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btnLogout">Sign out</button>
+        <button type="button" class="btn-text" id="btnAccountClose">Close</button>
+      </div>
+    </dialog>
+
+    <div class="product-toast hidden" id="productToast" role="status"></div>
   </div>
 
   <footer class="footer focus-mode-hide">
-    <p><a href="https://github.com/Kgarmon99/ipg-upgraded" target="_blank" rel="noopener">iPG</a></p>
+    <p id="footerCopy">
+      <a href="https://github.com/Kgarmon99/ipg-upgraded" target="_blank" rel="noopener">iPG</a>
+      · founder interview practice · Live powered by credits
+    </p>
   </footer>
 
   <script src="data.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="founder.js"></script>
+  <script src="live.js"></script>
+  <script src="product.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

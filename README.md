@@ -1,37 +1,69 @@
-# iPG Upgraded — YC Interview Simulator
+# iPG / iGT — Founder interview practice (product)
 
-A modern, upgraded version of [iPG](https://github.com/jamescun/iPG) by James Cunningham and Colin Hayhurst. Practice answering Y-Combinator–style interview questions with a timer and tips.
+Timed drills are free. **iGT Live** is a metered partner interview: accounts get **5 free credits**, then buy packs via **Stripe Checkout**.
 
-## Features
+## What’s included
 
-- **Timer options** — 15s, 30s, 45s, 1 min, 2 min, or no timer
-- **Question categories** — Product, Traction & Growth, Team, Business & Money, Competition, General. Choose which categories to practice.
-- **Session length** — 10, 20, 30, 50 questions or all
-- **Pro tips** — Rotating advice (concise answers, match their tempo, etc.)
-- **Session summary** — After finishing, see how many questions you did and total time
-- **Light/dark theme** — Toggle and preference is saved
-- **Keyboard** — `Enter` = next question, `Space` = restart timer
-- **No dependencies** — Vanilla HTML, CSS, and JavaScript. No jQuery or build step.
+- **First-run gate** — one-liner → 3-question hot seat
+- **Accounts** — email/password, httpOnly session cookie
+- **Credits** — Starter $9 / 50, Founder $29 / 200, Intense $69 / 500
+- **Stripe Checkout** — hosted one-time payments + webhook fulfillment
+- **Server LLM proxy** — your API key stays on the server; each Live turn burns 1 credit
+- **Coaches** — iPG (PG) + iGT (Garry / GBrain-style)
+- **Founders dictionary**, readiness score, weak-spot drills
 
-## How to run
-
-Open `index.html` in a browser (double-click or use a local server):
+## Quick start (demo)
 
 ```bash
-# Optional: serve locally to avoid CORS with file://
-npx serve .
-# or: python -m http.server 8000
+cp .env.example .env
+# DEMO_MODE=1 simulates credit purchases and uses canned Live replies if no OPENAI_API_KEY
+npm install
+npm start
 ```
 
-Then go to the URL shown (e.g. http://localhost:3000).
+Open http://127.0.0.1:8787
 
-## File structure
+1. Complete the first-run one-liner (or skip)
+2. Sign in → get 5 free Live credits
+3. Switch to **iGT** → **Live partner**
+4. Buy a pack in demo mode to top up without Stripe
 
-- `index.html` — Markup and structure
-- `style.css` — Layout, theming, responsive styles
-- `data.js` — Questions (with categories) and tips
-- `app.js` — Timer, session flow, keyboard, settings
+## Go live (real money + your API)
 
-## Credits
+1. Set in `.env`:
+   - `DEMO_MODE=0`
+   - `OPENAI_API_KEY` (or compatible `OPENAI_BASE_URL` / `OPENAI_MODEL`)
+   - `STRIPE_SECRET_KEY` (test or live)
+   - `APP_URL` to your public URL
+2. Webhooks:
+   ```bash
+   stripe listen --forward-to localhost:8787/api/stripe/webhook
+   ```
+   Put the printed `whsec_…` in `STRIPE_WEBHOOK_SECRET`.
+3. In production, point Stripe Dashboard webhooks to `https://your.domain/api/stripe/webhook` for `checkout.session.completed`.
 
-Original iPG by James Cunningham and Colin Hayhurst for [GoScale](https://goscale.com)’s YC S12 interview. This version is an independent upgrade with more options and a modern UI.
+Checkout uses dynamic `price_data` (no Dashboard products required). Fulfillment is idempotent via `orders.stripe_session_id`.
+
+## Scripts
+
+- `npm start` — production-style server
+- `npm run dev` — nodemon reload
+
+## API surface
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | `/api/auth/signup` | Create account + 5 credits |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/logout` | Sign out |
+| GET | `/api/me` | User + product config |
+| POST | `/api/checkout` | Stripe Checkout (or demo grant) |
+| GET | `/api/checkout/confirm` | Reconcile after redirect |
+| POST | `/api/stripe/webhook` | Grant credits on payment |
+| POST | `/api/live/chat` | Metered LLM turn |
+
+## Notes
+
+- Personal API keys in Settings remain as an **advanced BYOK** escape hatch.
+- SQLite DB lives in `server/data/` (gitignored).
+- Original iPG credit: James Cunningham & Colin Hayhurst / GoScale YC S12.
